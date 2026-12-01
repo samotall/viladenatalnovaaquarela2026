@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b2d">
+  <meta name="description" content="Uma mostra digital com as cartinhas e apresentações de Natal dos alunos do Ensino Fundamental I.">
+  <title>Vila do Papai Noel Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="dados.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <header class="hero">
+    <div class="topline"><span class="brand-mark" aria-hidden="true">✦</span> MOSTRA DE NATAL · INFORMÁTICA & TECNOLOGIA</div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Uma vila cheia de boas ideias</p>
+        <h1>Vila do Papai<br><span>Noel Digital</span></h1>
+        <p class="intro">A magia do Natal ganhou forma nas mãos dos nossos alunos. Entre cartinhas e apresentações, eles exploraram digitação, formatação, imagens e animações nas aulas de Informática e Tecnologia.</p>
+        <a class="discover" href="#mostra">Explore os trabalhos <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="Ilustração de uma casa de Natal na neve" role="img">
+        <div class="moon"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
+        <div class="pine pine-one">♠</div><div class="pine pine-two">♠</div>
+        <div class="house"><div class="roof"></div><div class="chimney"></div><div class="window window-left"></div><div class="window window-right"></div><div class="door"></div><div class="wreath">✦</div></div>
+        <div class="art-caption">feito com carinho, aula por aula <span>♥</span></div>
+      </div>
+    </div>
+    <div class="hero-bottom"><span>❄</span><span>✦</span><span>❄</span></div>
+  </header>
+
+  <main id="mostra" class="gallery-wrap">
+    <section class="gallery-head" aria-labelledby="gallery-title">
+      <div><p class="eyebrow green">A exposição</p><h2 id="gallery-title">Cada cartinha, uma surpresa</h2><p class="gallery-note">Escolha uma turma ou procure pelo nome para encontrar seu pequeno artista.</p></div>
+      <div class="count" aria-live="polite"><strong id="result-count">0</strong><span> trabalhos<br>na vila</span></div>
+    </section>
+    <div class="controls">
+      <div class="filters" role="group" aria-label="Filtrar por turma">
+        <button class="filter active" data-grade="all" aria-pressed="true">Todas</button>
+        <button class="filter" data-grade="2ano" aria-pressed="false">2º Ano</button>
+        <button class="filter" data-grade="3ano" aria-pressed="false">3º Ano</button>
+        <button class="filter" data-grade="4ano" aria-pressed="false">4º Ano</button>
+        <button class="filter" data-grade="5ano" aria-pressed="false">5º Ano</button>
+      </div>
+      <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Digite o nome do aluno para encontrar a cartinha..." autocomplete="off"><kbd>⌘ K</kbd></label>
+    </div>
+    <div id="student-grid" class="student-grid" aria-live="polite"></div>
+    <div id="empty-state" class="empty-state" hidden><span>🔎</span><h3>Não encontramos essa cartinha</h3><p>Tente outro nome ou escolha uma turma diferente.</p><button id="clear-search" class="text-button">Limpar busca</button></div>
+  </main>
+  <section class="closing"><span class="closing-star">✳</span><div><p class="eyebrow">Um presente para guardar</p><h2>Que o Natal de cada família<br>seja cheio de afeto.</h2><p>Com carinho, dos nossos alunos e equipe escolar.</p></div><span class="closing-star">✳</span></section>
+  <footer><span>Vila do Papai Noel Digital</span><span>Feito com ♥ na escola</span><button id="share" class="share-button">Compartilhar <span aria-hidden="true">↗</span></button></footer>
+
+  <dialog id="work-modal" class="modal">
+    <div class="modal-shell">
+      <div class="modal-head"><div><p id="modal-grade" class="eyebrow green"></p><h2 id="modal-name"></h2></div><button id="close-modal" class="close-button" aria-label="Fechar">×</button></div>
+      <div id="work-tabs" class="work-tabs" role="tablist" aria-label="Trabalhos do aluno"></div>
+      <div id="viewer" class="viewer"></div>
+      <div class="modal-foot"><span>Feito com carinho nas aulas de Informática ♥</span><a id="open-file" class="open-file" target="_blank" rel="noopener">Abrir em tela cheia ↗</a></div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
