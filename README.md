@@ -21,7 +21,7 @@ O nome do arquivo vira o nome exibido no site (por exemplo, `Ana Clara Silva.doc
 
 ## Publicar
 
-O repositório já está preparado para GitHub Pages pelo workflow em `.github/workflows/pages.yml`. Para publicar, envie os arquivos desta pasta para a branch `main`. Comprima a pasta `cartas/` como `cartas-pacote.zip` na raiz do repositório; o workflow extrai as turmas no pacote e publica o site. Em **Settings → Pages**, selecione **GitHub Actions** como origem de publicação. Depois do primeiro envio, cada commit na branch `main` atualiza o site automaticamente.
+O repositório já está preparado para GitHub Pages pelo workflow em `.github/workflows/pages.yml`. Em **Settings → Pages**, selecione **GitHub Actions** como origem de publicação. Os arquivos podem ficar diretamente dentro das pastas `cartas/2ano`, `cartas/3ano`, `cartas/4ano` e `cartas/5ano`; o workflow publica o conteúdo da raiz após cada commit na branch `main`. Se preferir enviar um pacote, um arquivo `cartas-pacote.zip` na raiz também será extraído durante a publicação.
 
 O GitHub Pages é público. Como esta versão inclui nomes e trabalhos de crianças, confirme com a escola/famílias que a publicação pública é permitida antes de ativá-la. Se precisar restringir o acesso, use uma hospedagem privada autenticada; GitHub Pages não oferece controle de acesso para o site.
 
