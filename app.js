@@ -14,7 +14,7 @@
     alunos.get(chave).arquivos.push(trabalho);
     return alunos;
   }, new Map());
-  const lista = [...alunos.values()].sort((a, b) => a.turma.localeCompare(b.turma) || a.nome.localeCompare(b.nome, 'pt-BR'));
+  const lista = [...trabalhos.values()].sort((a, b) => a.turma.localeCompare(b.turma) || a.nome.localeCompare(b.nome, 'pt-BR'));
   const grid = document.querySelector('#student-grid'), busca = document.querySelector('#search');
   let turmaAtiva = 'all';
   const iconeArquivo = pessoa => pessoa.arquivos.some(a => ['mp4','webm'].includes(a.ext)) ? '🎬' : pessoa.arquivos.some(a => ['png','jpg','jpeg','gif','webp'].includes(a.ext)) ? '🖼' : '✉';
@@ -66,3 +66,4 @@
   document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); busca.focus(); } });
   desenhar();
 })();
+
