@@ -46,13 +46,6 @@ window.TRABALHOS = [
     "turma": "2ano",
     "categoria": "cartinhas",
     "arquivos": [
-      "Doc1.docx"
-    ]
-  },
-  {
-    "turma": "2ano",
-    "categoria": "cartinhas",
-    "arquivos": [
       "gustavvo e nicolas.docx"
     ]
   },
