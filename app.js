@@ -5,31 +5,37 @@
   const normalizar = texto => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
   const nomeFormatado = arquivo => arquivo.replace(extensoes, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim().toLocaleLowerCase('pt-BR').replace(/(^|\s)\p{L}/gu, letra => letra.toLocaleUpperCase('pt-BR'));
   const trabalhos = (window.TRABALHOS || []).flatMap(item => item.arquivos.map(arquivo => ({
-    nome: nomeFormatado(arquivo), arquivo, turma: item.turma,
+    nome: nomeFormatado(arquivo), arquivo, turma: item.turma, categoria: item.categoria || 'cartinhas',
     url: `cartas/${encodeURIComponent(item.turma)}/${arquivo.split('/').map(encodeURIComponent).join('/')}`,
     ext: (arquivo.split('.').pop() || '').toLowerCase()
   }))).reduce((alunos, trabalho) => {
-    const chave = `${trabalho.turma}|${normalizar(trabalho.nome)}`;
-    if (!alunos.has(chave)) alunos.set(chave, { nome: trabalho.nome, turma: trabalho.turma, arquivos: [] });
+    const chave = `${trabalho.categoria}|${trabalho.turma}|${normalizar(trabalho.nome)}`;
+    if (!alunos.has(chave)) alunos.set(chave, { nome: trabalho.nome, turma: trabalho.turma, categoria: trabalho.categoria, arquivos: [] });
     alunos.get(chave).arquivos.push(trabalho);
     return alunos;
   }, new Map());
   const lista = [...trabalhos.values()].sort((a, b) => a.turma.localeCompare(b.turma) || a.nome.localeCompare(b.nome, 'pt-BR'));
-  const grid = document.querySelector('#student-grid'), busca = document.querySelector('#search');
+  const grid = document.querySelector('#student-grid'), outrosGrid = document.querySelector('#other-student-grid'), busca = document.querySelector('#search');
   let turmaAtiva = 'all';
-  const iconeArquivo = pessoa => pessoa.arquivos.some(a => ['mp4','webm'].includes(a.ext)) ? '🎬' : pessoa.arquivos.some(a => ['png','jpg','jpeg','gif','webp'].includes(a.ext)) ? '🖼' : '✉';
+  const iconeArquivo = pessoa => pessoa.arquivos.some(a => ['mp4','webm','pptx','ppt'].includes(a.ext)) ? '🎬' : pessoa.arquivos.some(a => ['png','jpg','jpeg','gif','webp'].includes(a.ext)) ? '🖼' : '✉';
   function desenhar() {
     const termo = normalizar(busca.value.trim());
-    const visiveis = lista.filter(p => (turmaAtiva === 'all' || p.turma === turmaAtiva) && normalizar(p.nome).includes(termo));
-    document.querySelector('#result-count').textContent = visiveis.length;
-    document.querySelector('#empty-state').hidden = visiveis.length !== 0;
-    grid.replaceChildren(...visiveis.map((pessoa, i) => {
+    const corresponde = p => (turmaAtiva === 'all' || p.turma === turmaAtiva) && normalizar(p.nome).includes(termo);
+    const cartinhasVisiveis = lista.filter(p => p.categoria !== 'outros' && corresponde(p));
+    const outrosVisiveis = lista.filter(p => p.categoria === 'outros' && corresponde(p));
+    document.querySelector('#result-count').textContent = cartinhasVisiveis.length;
+    document.querySelector('#other-result-count').textContent = outrosVisiveis.length;
+    document.querySelector('#empty-state').hidden = cartinhasVisiveis.length !== 0;
+    document.querySelector('#other-empty-state').hidden = outrosVisiveis.length !== 0;
+    const criarCartoes = (pessoas, alvo) => alvo.replaceChildren(...pessoas.map((pessoa, i) => {
       const button = document.createElement('button'); button.className = 'student-card'; button.style.setProperty('--delay', `${Math.min(i * 45, 360)}ms`);
       button.innerHTML = `<span class="card-ribbon">${iconeArquivo(pessoa)}</span><span class="envelope"><span class="envelope-flap"></span><span class="envelope-seal">✦</span><span class="envelope-lines"></span></span><span class="student-name"></span><span class="student-grade">${rotulos[pessoa.turma] || pessoa.turma}</span>${pessoa.arquivos.length > 1 ? '<span class="file-count">2 trabalhos</span>' : ''}`;
       button.querySelector('.student-name').textContent = pessoa.nome;
       button.setAttribute('aria-label', `${pessoa.nome}, ${rotulos[pessoa.turma]}. Abrir trabalho.`);
       button.addEventListener('click', () => abrirModal(pessoa)); return button;
     }));
+    criarCartoes(cartinhasVisiveis, grid);
+    criarCartoes(outrosVisiveis, outrosGrid);
   }
   const modal = document.querySelector('#work-modal');
   function abrirModal(pessoa) {

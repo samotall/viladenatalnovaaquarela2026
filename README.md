@@ -17,7 +17,7 @@ Coloque novos arquivos na pasta da turma. Os formatos Word, PowerPoint, PDF, ima
 node gerar-dados.cjs
 ```
 
-O nome do arquivo vira o nome exibido no site (por exemplo, `Ana Clara Silva.docx` aparece como “Ana Clara Silva”). Arquivos Word e PowerPoint são oferecidos para abrir/baixar; PDF, imagem e vídeo são exibidos no modal. Se o mesmo aluno tiver Word e PowerPoint com nomes iguais, as opções aparecem em abas.
+O nome do arquivo vira o nome exibido no site (por exemplo, `Ana Clara Silva.docx` aparece como “Ana Clara Silva”). Word e PowerPoint são exibidos no modal pelo visualizador online do Office; PDF, imagem e vídeo também são exibidos no modal. Os trabalhos listados em `outrosTrabalhos` no `gerar-dados.cjs` aparecem na seção “Outros trabalhos”. Se o mesmo aluno tiver mais de um arquivo na mesma seção, as opções aparecem em abas.
 
 ## Publicar
 
