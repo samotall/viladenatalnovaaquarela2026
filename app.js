@@ -42,11 +42,24 @@
       const arquivo = trabalho.arquivo.toLowerCase();
       const aba = /\.(mp4|webm|pptx|ppt)$/i.test(arquivo) ? '🎬 Apresentação (PowerPoint)' : '📜 Cartinha (Word)';
       const botaoAtivo = [...tabs.children].find(b => b.dataset.file === trabalho.arquivo); if (botaoAtivo) botaoAtivo.setAttribute('aria-label', aba);
-      if (trabalho.ext === 'pdf') { const frame = document.createElement('iframe'); frame.src = trabalho.url; frame.title = `Cartinha de ${pessoa.nome}`; viewer.append(frame); }
+      const office = ['docx','doc','pptx','ppt'].includes(trabalho.ext);
+      const arquivoUrl = new URL(trabalho.url, location.href).href;
+      const officeUrl = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(arquivoUrl)}`;
+      if (office) {
+        const frame = document.createElement('iframe');
+        frame.src = officeUrl;
+        frame.title = `${aba} de ${pessoa.nome}`;
+        frame.allowFullscreen = true;
+        viewer.append(frame);
+      }
+      else if (trabalho.ext === 'pdf') { const frame = document.createElement('iframe'); frame.src = trabalho.url; frame.title = `Cartinha de ${pessoa.nome}`; viewer.append(frame); }
       else if (['png','jpg','jpeg','gif','webp'].includes(trabalho.ext)) { const img = document.createElement('img'); img.src = trabalho.url; img.alt = `Trabalho de ${pessoa.nome}`; img.className = 'work-image'; viewer.append(img); }
       else if (['mp4','webm'].includes(trabalho.ext)) { const video = document.createElement('video'); video.src = trabalho.url; video.controls = true; video.autoplay = true; video.playsInline = true; viewer.append(video); }
       else { const aviso = document.createElement('div'); aviso.className = 'unsupported'; aviso.textContent = ['docx','doc','pptx','ppt'].includes(trabalho.ext) ? 'Este documento do Office está pronto para abrir ou baixar. Toque no botão abaixo para acessá-lo.' : 'Este formato pode ser aberto ou baixado pelo botão abaixo.'; viewer.append(aviso); }
-      const abrir = document.querySelector('#open-file'); abrir.href = trabalho.url; abrir.download = trabalho.arquivo;
+      const abrir = document.querySelector('#open-file');
+      abrir.href = office ? officeUrl : trabalho.url;
+      if (office) abrir.removeAttribute('download');
+      else abrir.download = trabalho.arquivo;
     };
     pessoa.arquivos.forEach((trabalho, i) => { const b = document.createElement('button'); b.className = 'work-tab'; b.setAttribute('role', 'tab'); b.dataset.file = trabalho.arquivo; b.textContent = /\.(mp4|webm|pptx|ppt)$/i.test(trabalho.arquivo) ? '🎬 Apresentação (PowerPoint)' : '📜 Cartinha (Word)'; b.addEventListener('click', () => mostrar(trabalho)); tabs.append(b); if (i === 0) mostrar(trabalho); });
     if (pessoa.arquivos.length === 1) tabs.hidden = true; else tabs.hidden = false;
